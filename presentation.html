@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Wireless Charging & Barcode-Based Connection System - Presentation</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background: white;
+            padding: 60px;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Slide 1 - Title Slide */
+        .slide-1 {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%231e3c72;stop-opacity:0.8" /><stop offset="100%" style="stop-color:%232a5298;stop-opacity:0.6" /></linearGradient></defs><rect width="1920" height="1080" fill="url(%23grad)"/><circle cx="1600" cy="200" r="300" fill="%23ffffff" opacity="0.05"/><circle cx="300" cy="900" r="250" fill="%23ffffff" opacity="0.05"/></svg>') center/cover;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .title-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideInFromTop 1.2s ease-out;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: #e0e7ff;
+            margin-bottom: 20px;
+            animation: slideInFromBottom 1.5s ease-out;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            font-style: italic;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .central-icon {
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotateAndZoom 2s ease-out;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .central-icon i {
+            font-size: 5rem;
+            color: white;
+        }
+
+        /* Slide 2 - Project Overview */
+        .slide-2 {
+            background: white;
+        }
+
+        .slide-header {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 700;
+            border-bottom: 4px solid #3b82f6;
+            padding-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1400px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .bullet-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideInFromLeft 1s ease-out;
+            animation-fill-mode: both;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bullet-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .bullet-item:nth-child(1) { animation-delay: 0.2s; }
+        .bullet-item:nth-child(2) { animation-delay: 0.4s; }
+        .bullet-item:nth-child(3) { animation-delay: 0.6s; }
+        .bullet-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .bullet-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bullet-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .bullet-text {
+            font-size: 1.2rem;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-image {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: slideInFromRight 1.2s ease-out;
+            object-fit: cover;
+        }
+
+        .slide-image.small {
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        /* Slide 3 - My Role */
+        .slide-3 {
+            background: white;
+        }
+
+        .role-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+
+        .role-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+
+        .role-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            margin-left: 60px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideInFromBottom 1s ease-out;
+            animation-fill-mode: both;
+            position: relative;
+        }
+
+        .role-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #3b82f6;
+        }
+
+        .role-item:nth-child(1) { animation-delay: 0.2s; }
+        .role-item:nth-child(2) { animation-delay: 0.4s; }
+        .role-item:nth-child(3) { animation-delay: 0.6s; }
+        .role-item:nth-child(4) { animation-delay: 0.8s; }
+        .role-item:nth-child(5) { animation-delay: 1s; }
+
+        .role-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            animation: rotate 2s ease-out;
+        }
+
+        .role-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .role-text {
+            font-size: 1.3rem;
+            color: #78350f;
+            font-weight: 500;
+        }
+
+        .team-image {
+            position: absolute;
+            top: 80px;
+            right: 60px;
+            width: 350px;
+            height: 350px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: zoomIn 1.5s ease-out;
+            opacity: 0.15;
+        }
+
+        /* Slide 4 - Skills */
+        .slide-4 {
+            background: white;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .skills-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skills-header {
+            font-size: 2.2rem;
+            color: #1e3c72;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3b82f6;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 1s ease-out;
+            animation-fill-mode: both;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateX(10px);
+        }
+
+        .skill-item:nth-child(1) { animation-delay: 0.2s; }
+        .skill-item:nth-child(2) { animation-delay: 0.3s; }
+        .skill-item:nth-child(3) { animation-delay: 0.4s; }
+        .skill-item:nth-child(4) { animation-delay: 0.5s; }
+        .skill-item:nth-child(5) { animation-delay: 0.6s; }
+
+        .skills-column:nth-child(2) .skill-item {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            animation: pulse 2s infinite;
+        }
+
+        .skills-column:nth-child(2) .skill-icon {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        }
+
+        .skill-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .skill-text {
+            font-size: 1.1rem;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Slide 5 - Challenges & Solutions */
+        .slide-5 {
+            background: white;
+        }
+
+        .challenges-container {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            width: 100%;
+            max-width: 1300px;
+        }
+
+        .challenge-item {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 30px;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .challenge-item:nth-child(1) { animation-delay: 0.2s; }
+        .challenge-item:nth-child(2) { animation-delay: 0.4s; }
+        .challenge-item:nth-child(3) { animation-delay: 0.6s; }
+        .challenge-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .challenge-box {
+            padding: 20px;
+            background: #fee2e2;
+            border-radius: 12px;
+            border-left: 5px solid #ef4444;
+        }
+
+        .challenge-title {
+            font-size: 1rem;
+            color: #991b1b;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .challenge-text {
+            font-size: 1.1rem;
+            color: #7f1d1d;
+            line-height: 1.5;
+        }
+
+        .arrow-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounceHorizontal 2s infinite;
+        }
+
+        .arrow-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .solution-box {
+            padding: 20px;
+            background: #dcfce7;
+            border-radius: 12px;
+            border-left: 5px solid #10b981;
+        }
+
+        .solution-title {
+            font-size: 1rem;
+            color: #065f46;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .solution-text {
+            font-size: 1.1rem;
+            color: #064e3b;
+            line-height: 1.5;
+        }
+
+        /* Slide 6 - Achievements */
+        .slide-6 {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            animation: zoomIn 1s ease-out;
+            animation-fill-mode: both;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .achievement-card:nth-child(1) { animation-delay: 0.2s; }
+        .achievement-card:nth-child(2) { animation-delay: 0.4s; }
+        .achievement-card:nth-child(3) { animation-delay: 0.6s; }
+        .achievement-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .achievement-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievement-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .achievement-text {
+            font-size: 1.4rem;
+            color: #1e293b;
+            font-weight: 600;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Slide 7 - Conclusion */
+        .slide-7 {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-7::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><circle cx="1700" cy="300" r="400" fill="%23ffffff" opacity="0.03"/><circle cx="200" cy="800" r="350" fill="%23ffffff" opacity="0.03"/></svg>') center/cover;
+            z-index: 0;
+        }
+
+        .conclusion-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .conclusion-title {
+            font-size: 3.5rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .conclusion-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .conclusion-text {
+            font-size: 1.6rem;
+            color: #1e293b;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .future-plans {
+            font-size: 1.4rem;
+            color: #3b82f6;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .rocket-icon {
+            width: 150px;
+            height: 150px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: liftOff 3s ease-out;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        .rocket-icon i {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .thank-you {
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 700;
+            margin-top: 30px;
+            animation: fadeIn 2s ease-out;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(30, 60, 114, 0.9);
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-indicator {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes rotateAndZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes bounceHorizontal {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(10px);
+            }
+        }
+
+        @keyframes liftOff {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) scale(0.5);
+            }
+            60% {
+                transform: translateY(-20px) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-title {
+                font-size: 3rem;
+            }
+
+            .slide-header {
+                font-size: 2.5rem;
+            }
+
+            .content-grid,
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.5rem;
+            }
+
+            .slide-header {
+                font-size: 2rem;
+            }
+
+            .bullet-text,
+            .role-text,
+            .skill-text {
+                font-size: 1rem;
+            }
+
+            .navigation {
+                bottom: 15px;
+                padding: 10px 20px;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title Slide -->
+        <div class="slide slide-1 active">
+            <div class="particles" id="particles"></div>
+            <div class="title-content">
+                <h1 class="main-title">My Role in the Smart Wireless Charging<br>& Barcode-Based Connection System Project</h1>
+                <div class="central-icon">
+                    <i class="fas fa-barcode"></i>
+                </div>
+                <p class="subtitle">Presented by: Youssef Abdallah Hassan</p>
+                <p class="tagline">Innovating the Future of Smart Device Connectivity</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Project Overview -->
+        <div class="slide slide-2">
+            <h2 class="slide-header">Project Overview</h2>
+            <div class="content-grid">
+                <div class="bullet-section">
+                    <div class="bullet-item">
+                        <div class="bullet-icon">
+                            <i class="fas fa-glasses"></i>
+                        </div>
+                        <div class="bullet-text">
+                            The project connects smart glasses to the computer using unique barcodes
+                        </div>
+                    </div>
+                    <div class="bullet-item">
+                        <div class="bullet-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="bullet-text">
+                            Each box has its own barcode, and scanning it sends specific data to the computer
+                        </div>
+                    </div>
+                    <div class="bullet-item">
+                        <div class="bullet-icon">
+                            <i class="fas fa-charging-station"></i>
+                        </div>
+                        <div class="bullet-text">
+                            A custom wireless circular charging base was also created for the glasses
+                        </div>
+                    </div>
+                    <div class="bullet-item">
+                        <div class="bullet-icon">
+                            <i class="fas fa-presentation"></i>
+                        </div>
+                        <div class="bullet-text">
+                            The system was demonstrated live to evaluators
+                        </div>
+                    </div>
+                </div>
+                <div class="image-section">
+                    <svg class="slide-image" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1e3c72;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2a5298;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="600" height="400" fill="url(#bgGrad)"/>
+                        <rect x="50" y="50" width="200" height="300" rx="10" fill="#ffffff" opacity="0.9"/>
+                        <rect x="70" y="70" width="160" height="100" rx="5" fill="#3b82f6"/>
+                        <text x="150" y="130" font-size="40" fill="#ffffff" text-anchor="middle" font-family="monospace">|||||||</text>
+                        <text x="150" y="160" font-size="12" fill="#ffffff" text-anchor="middle">BARCODE</text>
+                        <circle cx="450" cy="200" r="80" fill="#ffffff" opacity="0.9"/>
+                        <circle cx="450" cy="200" r="60" fill="none" stroke="#3b82f6" stroke-width="4"/>
+                        <circle cx="450" cy="200" r="40" fill="none" stroke="#8b5cf6" stroke-width="4"/>
+                        <circle cx="450" cy="200" r="20" fill="#3b82f6"/>
+                        <path d="M 250 200 Q 350 150 370 200" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="5,5">
+                            <animate attributeName="stroke-dashoffset" from="0" to="10" dur="1s" repeatCount="indefinite"/>
+                        </path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: My Role in the Project -->
+        <div class="slide slide-3">
+            <h2 class="slide-header">My Role in the Project</h2>
+            <div class="role-timeline">
+                <div class="role-item">
+                    <div class="role-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="role-text">
+                        Created the idea for connecting the glasses to the computer through barcode scanning
+                    </div>
+                </div>
+                <div class="role-item">
+                    <div class="role-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="role-text">
+                        Set up and implemented the barcode reading process
+                    </div>
+                </div>
+                <div class="role-item">
+                    <div class="role-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="role-text">
+                        Helped design and build the wireless charging base
+                    </div>
+                </div>
+                <div class="role-item">
+                    <div class="role-icon">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+                    <div class="role-text">
+                        Prepared and designed the full project presentation
+                    </div>
+                </div>
+                <div class="role-item">
+                    <div class="role-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="role-text">
+                        Explained with the team how the glasses connect to the device during evaluation
+                    </div>
+                </div>
+            </div>
+            <svg class="team-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="400" fill="#1e3c72"/>
+                <circle cx="200" cy="150" r="60" fill="#3b82f6"/>
+                <circle cx="120" cy="250" r="50" fill="#8b5cf6"/>
+                <circle cx="280" cy="250" r="50" fill="#10b981"/>
+                <line x1="200" y1="210" x2="120" y2="200" stroke="#ffffff" stroke-width="3"/>
+                <line x1="200" y1="210" x2="280" y2="200" stroke="#ffffff" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <!-- Slide 4: Skills I Learned -->
+        <div class="slide slide-4">
+            <h2 class="slide-header">Skills I Learned</h2>
+            <div class="skills-container">
+                <div class="skills-column">
+                    <h3 class="skills-header">Technical Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-barcode"></i>
+                        </div>
+                        <div class="skill-text">
+                            Understanding barcode systems and computer communication
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="skill-text">
+                            Basics of device-to-system data transfer
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="skill-text">
+                            Designing and testing wireless charging mechanisms
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="skill-text">
+                            Creating structured presentations using Canva
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="skill-text">
+                            Developing better visual design skills
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-column">
+                    <h3 class="skills-header">Soft Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="skill-text">
+                            Teamwork and collaborating during the live explanation
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <div class="skill-text">
+                            Public speaking and presenting in front of evaluators
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div class="skill-text">
+                            Problem-solving and thinking creatively
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="skill-text">
+                            Confidence in communicating complex ideas clearly
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Challenges & Solutions -->
+        <div class="slide slide-5">
+            <h2 class="slide-header">Challenges & Solutions</h2>
+            <div class="challenges-container">
+                <div class="challenge-item">
+                    <div class="challenge-box">
+                        <div class="challenge-title">CHALLENGE</div>
+                        <div class="challenge-text">Making each barcode unique</div>
+                    </div>
+                    <div class="arrow-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="solution-box">
+                        <div class="solution-title">SOLUTION</div>
+                        <div class="solution-text">Solved through organized testing</div>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <div class="challenge-box">
+                        <div class="challenge-title">CHALLENGE</div>
+                        <div class="challenge-text">Ensuring the barcode reader sends correct data</div>
+                    </div>
+                    <div class="arrow-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="solution-box">
+                        <div class="solution-title">SOLUTION</div>
+                        <div class="solution-text">Solved through repeated adjustments</div>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <div class="challenge-box">
+                        <div class="challenge-title">CHALLENGE</div>
+                        <div class="challenge-text">Designing a stable wireless charging base</div>
+                    </div>
+                    <div class="arrow-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="solution-box">
+                        <div class="solution-title">SOLUTION</div>
+                        <div class="solution-text">Improved through prototyping</div>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <div class="challenge-box">
+                        <div class="challenge-title">CHALLENGE</div>
+                        <div class="challenge-text">Preparing a strong presentation</div>
+                    </div>
+                    <div class="arrow-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="solution-box">
+                        <div class="solution-title">SOLUTION</div>
+                        <div class="solution-text">Solved by learning Canva and improving design skills</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Achievements -->
+        <div class="slide slide-6">
+            <h2 class="slide-header" style="color: #78350f;">Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="achievement-text">
+                        Built a working barcode-based communication system
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <div class="achievement-text">
+                        Created a functional wireless charging base
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="achievement-text">
+                        Delivered a successful presentation to evaluators
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="achievement-text">
+                        Improved both technical and presentation abilities
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Conclusion -->
+        <div class="slide slide-7">
+            <div class="conclusion-content">
+                <h2 class="conclusion-title">Conclusion</h2>
+                <div class="conclusion-box">
+                    <p class="conclusion-text">
+                        The project strengthened my technical, teamwork, and communication skills.
+                    </p>
+                    <p class="future-plans">
+                        I plan to learn more about hardware-software integration.
+                    </p>
+                </div>
+                <div class="rocket-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <p class="thank-you">Thank You!</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="slide-indicator" id="slideIndicator"></div>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        // Initialize slide indicators
+        function initIndicators() {
+            const indicator = document.getElementById('slideIndicator');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'indicator-dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(i);
+                indicator.appendChild(dot);
+            }
+        }
+
+        // Change slide
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                goToSlide(newSlide);
+            }
+        }
+
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = slideIndex;
+            slides[currentSlide].classList.add('active');
+            updateNavigation();
+            updateIndicators();
+        }
+
+        // Update navigation buttons
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        // Update indicators
+        function updateIndicators() {
+            const dots = document.querySelectorAll('.indicator-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        initIndicators();
+        updateNavigation();
+        createParticles();
+
+        // Auto-advance slides (optional - uncomment to enable)
+        // setInterval(() => {
+        //     if (currentSlide < totalSlides - 1) {
+        //         changeSlide(1);
+        //     }
+        // }, 10000);
+    </script>
+</body>
+
+</html>
